@@ -1,0 +1,45 @@
+<h1>Lern & Prüf Simulator</h1>
+<h2>Prüfungsmodus</h2>
+
+<p>Frage {{ index + 1 }} von {{ fragenKatalog.length }}</p>
+
+<h3>{{ aktuelleFrage.fragestellung }}</h3>
+
+<div class="antworten">
+  @for (antwort of aktuelleFrage.optionen; track antwort) {
+    <button 
+      (click)="waehleAntwort(antwort)"
+      [style.background-color]="gegebeneAntworten[index] === antwort ? 'lightgray' : 'white'"
+      style="margin: 5px; padding: 10px; border: 1px solid black; cursor: pointer;">
+      {{ antwort }}
+    </button>
+  }
+</div>
+
+<hr style="margin-top: 20px; margin-bottom: 20px;">
+
+<div class="navigation-leiste" style="display: flex; flex-direction: column; gap: 5px; width: 200px;">
+  <button (click)="naechsteFrage()">Nächste Frage</button>
+  <button (click)="vorherigeFrage()">Vorherige Frage</button>
+  <button (click)="ersteFrage()">Erste Frage</button>
+  <button (click)="letzteFrage()">Letzte Frage</button>
+</div>
+
+<div class="zahlen-leiste" style="display: flex; flex-direction: column; gap: 5px; width: 200px; margin-top: 10px;">
+  @for (frage of fragenKatalog; track frage; let i = $index) {
+    <button 
+      (click)="geheZuFrage(i)"
+      [style.font-weight]="index === i ? 'bold' : 'normal'"> {{ i + 1 }}
+    </button>
+  }
+</div>
+
+<br>
+
+@if (index === fragenKatalog.length - 1) {
+  <button (click)="quizBeenden()" style="padding: 10px; font-weight: bold; background-color: lightgreen; width: 200px;">
+    Quiz beenden & Auswerten
+  </button>
+}
+
+<h2>{{ feedback }}</h2>

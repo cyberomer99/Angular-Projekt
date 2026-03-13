@@ -1,0 +1,16 @@
+/* Das gilt für JEDEN Button in deiner App */
+button {
+  display: block;        /* Jeder Button kriegt eine eigene Zeile */
+  width: 200px;          /* Alle Buttons gleich breit */
+  margin: 10px 0;        /* Abstand nach oben und unten */
+  padding: 10px;         /* Der Text klebt nicht am Rand */
+  background-color: #f0f0f0; /* Hellgrau */
+  border: 1px solid #ccc;    /* Dünner Rahmen */
+  border-radius: 5px;    /* Abgerundete Ecken */
+  cursor: pointer;       /* Die Maus wird zur Hand beim Drüberfahren */
+}
+
+/* Wenn man mit der Maus drüber fährt (Hover) */
+button:hover {
+  background-color: #e0e0e0; /* Wird etwas dunkler */
+}
