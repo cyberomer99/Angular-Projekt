@@ -1,0 +1,69 @@
+.fragen-liste {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.fragen-liste h2 {
+  color: #00d4ff;
+  margin-bottom: 5px;
+}
+
+.fragen-liste p {
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.frage-eintrag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #16213e;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+
+.frage-eintrag:hover {
+  border-color: #00d4ff;
+}
+
+.frage-nummer {
+  background-color: #00d4ff;
+  color: #1a1a2e;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.85em;
+}
+
+.frage-typ {
+  font-size: 0.75em;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.frage-eintrag:has(.frage-typ) .frage-typ {
+  background-color: #2a2a4a;
+  color: #aaa;
+}
+
+.frage-eintrag a {
+  color: #e0e0e0;
+  flex: 1;
+  font-size: 0.95em;
+}
+
+.frage-eintrag a:hover {
+  color: #00d4ff;
+  text-decoration: none;
+}

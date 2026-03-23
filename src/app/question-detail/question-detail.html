@@ -1,0 +1,127 @@
+@if (quizBeendet) {
+
+  <div class="auswertung">
+    <h2>📊 Auswertung</h2>
+    <p>Du hast {{ alleFragen.length }} Fragen bearbeitet.</p>
+
+    @for (f of alleFragen; track f.id) {
+      <div [style.border-left]="frageRichtigBeantwortet(f) ? '4px solid green' : (alleAntworten[f.id]?.length ? '4px solid red' : '4px solid gray')"
+           style="margin: 10px 0; padding: 8px;">
+        <p><strong>{{ f.fragestellung }}</strong></p>
+        <p>
+          @if (frageRichtigBeantwortet(f)) {
+            ✅ Richtig
+          } @else if (alleAntworten[f.id]?.length) {
+            ❌ Falsch – Richtig wäre: {{ f.loesung.join(', ') }}
+          } @else {
+            ⬜ Nicht beantwortet – Richtig wäre: {{ f.loesung.join(', ') }}
+          }
+        </p>
+      </div>
+    }
+
+    <button (click)="modusWechseln('pruef')" style="margin-top: 15px; padding: 10px;">
+      🔄 Nochmal versuchen
+    </button>
+    <a routerLink="/" style="margin-left: 15px;">🏠 Startseite</a>
+  </div>
+
+} @else if (frage) {
+
+  <div class="frage-detail">
+
+    <!-- Modus Umschalter -->
+    <div class="modus-leiste">
+      <button
+        (click)="modusWechseln('lern')"
+        [style.background-color]="modus === 'lern' ? '#00d4ff' : '#0f3460'"
+        [style.color]="modus === 'lern' ? '#1a1a2e' : '#e0e0e0'"
+        [style.font-weight]="modus === 'lern' ? 'bold' : 'normal'">
+        📖 Lernmodus
+      </button>
+      <button
+        (click)="modusWechseln('pruef')"
+        [style.background-color]="modus === 'pruef' ? '#00d4ff' : '#0f3460'"
+        [style.color]="modus === 'pruef' ? '#1a1a2e' : '#e0e0e0'"
+        [style.font-weight]="modus === 'pruef' ? 'bold' : 'normal'">
+        📝 Prüfmodus
+      </button>
+    </div>
+
+    <p>Frage {{ aktuellerIndex + 1 }} von {{ alleFragen.length }}</p>
+    <h3>{{ frage.fragestellung }}</h3>
+
+    <!-- Single oder Multi Choice -->
+    @if (frage.typ === 'single' || frage.typ === 'multi') {
+      <div class="antworten">
+        @for (antwort of frage.optionen; track antwort) {
+          <button
+            (click)="waehleAntwort(antwort)"
+            [style.background-color]="
+              modus === 'lern' && istRichtig(antwort) ? '#1a7a4a' :
+              aktuelleAntworten().includes(antwort) ? '#1a3a6a' : '#0f3460'">
+            {{ antwort }}
+          </button>
+        }
+      </div>
+    }
+
+    <!-- Fill-In -->
+    @if (frage.typ === 'fillin') {
+      <div class="fillin">
+        @if (modus === 'lern') {
+          <p>✅ Antwort: <strong>{{ frage.loesung[0] }}</strong></p>
+        } @else {
+          <input
+            type="text"
+            placeholder="Deine Antwort eingeben..."
+            [value]="aktuelleAntworten()[0] ?? ''"
+            (input)="waehleAntwort($any($event.target).value)"
+            style="padding: 8px; width: 300px; font-size: 1em;">
+        }
+      </div>
+    }
+
+    <!-- Quiz beenden (nur im Prüfmodus) -->
+    @if (modus === 'pruef') {
+      <button (click)="quizAuswerten()"
+        style="margin-top: 15px; padding: 8px 16px; background-color: lightgreen; font-weight: bold; color: #1a1a2e;">
+        📊 Quiz beenden & auswerten
+      </button>
+    }
+
+    <!-- Navigation -->
+    <div class="navigation" style="margin-top: 20px;">
+  <button (click)="ersteFrage()">⏮ Erste</button>
+  <button (click)="vorherigeFrage()">◀ Vorherige</button>
+  <button (click)="naechsteFrage()">Nächste ▶</button>
+  <button (click)="letzteFrage()">Letzte ⏭</button>
+</div>
+
+    <!-- Sliding Nummern -->
+    <div style="display: flex; align-items: center; gap: 6px; margin-top: 15px;">
+      @if (aktuellerIndex > 2) {
+        <span style="color: #888;">...</span>
+      }
+      @for (id of sichtbareNummern(); track id) {
+        <button
+          (click)="router.navigate(['/questions', id])"
+          [style.background-color]="aktuellerIndex === id - 1 ? '#00d4ff' : '#0f3460'"
+          [style.color]="aktuellerIndex === id - 1 ? '#1a1a2e' : '#e0e0e0'"
+          style="width: 36px; height: 36px; padding: 0; font-size: 0.8em; border-radius: 6px;">
+          {{ id }}
+        </button>
+      }
+      @if (aktuellerIndex < alleFragen.length - 3) {
+        <span style="color: #888;">...</span>
+      }
+    </div>
+
+    <!-- Links -->
+    <div style="margin-top: 15px; display: flex; gap: 15px;">
+      <a routerLink="/">🏠 Startseite</a>
+      <a routerLink="/questions">📋 Alle Fragen</a>
+    </div>
+
+  </div>
+}

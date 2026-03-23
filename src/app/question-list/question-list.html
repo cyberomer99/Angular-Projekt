@@ -1,0 +1,13 @@
+<div class="fragen-liste">
+  <h2>Alle Fragen</h2>
+  <p>{{ fragen.length }} Fragen verfügbar</p>
+
+  @for (frage of fragen; track frage.id) {
+    <div class="frage-eintrag">
+      <span class="frage-nummer">{{ frage.id }}</span>
+      <a [routerLink]="['/questions', frage.id]">
+        {{ frage.fragestellung }}
+      </a>
+    </div>
+  }
+</div>

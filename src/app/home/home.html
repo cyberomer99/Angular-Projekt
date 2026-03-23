@@ -1,0 +1,36 @@
+<div class="home-container">
+  <div class="hero">
+    <h2>Willkommen beim LPS</h2>
+    <p class="subtitle">Lern & Prüf Simulator für LPIC-1 Zertifizierung</p>
+  </div>
+
+  <div class="modus-karten">
+
+    <div class="karte lern-karte">
+      <div class="karte-icon">📖</div>
+      <h3>Lernmodus</h3>
+      <p>
+        Lerne den Stoff in Ruhe kennen. Die richtigen Antworten werden 
+        sofort angezeigt – ohne Druck, ohne Zeitlimit.
+      </p>
+      <p class="empfehlung">⭐ Empfohlen für Einsteiger</p>
+      <button (click)="startLernmodus()">Lernmodus starten</button>
+    </div>
+
+    <div class="karte pruef-karte">
+      <div class="karte-icon">📝</div>
+      <h3>Prüfungsmodus</h3>
+      <p>
+        Teste dein Wissen wie in der echten Prüfung. 
+        Beantworte alle Fragen und sieh dein Ergebnis am Ende.
+      </p>
+      <p class="warnung">⚠️ Erst lernen, dann prüfen!</p>
+      <button (click)="startPruefmodus()">Prüfmodus starten</button>
+    </div>
+
+  </div>
+
+  <div class="alle-fragen">
+    <button (click)="fragenListe()">📋 Alle Fragen ansehen</button>
+  </div>
+</div>

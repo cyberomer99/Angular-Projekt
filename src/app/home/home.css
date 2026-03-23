@@ -1,0 +1,103 @@
+.home-container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.hero {
+  margin-bottom: 50px;
+}
+
+.hero h2 {
+  font-size: 2.5em;
+  color: #00d4ff;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #888;
+  font-size: 1.1em;
+}
+
+.modus-karten {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.karte {
+  background-color: #16213e;
+  border: 1px solid #2a2a4a;
+  border-radius: 12px;
+  padding: 30px;
+  width: 350px;
+  text-align: left;
+  transition: border-color 0.2s;
+}
+
+.karte:hover {
+  border-color: #00d4ff;
+}
+
+.karte-icon {
+  font-size: 2.5em;
+  margin-bottom: 15px;
+}
+
+.karte h3 {
+  color: #00d4ff;
+  font-size: 1.4em;
+  margin-bottom: 12px;
+}
+
+.karte p {
+  color: #aaa;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.empfehlung {
+  color: #ffd700 !important;
+  font-size: 0.9em;
+}
+
+.warnung {
+  color: #ff9800 !important;
+  font-size: 0.9em;
+}
+
+.karte button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  font-size: 1em;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+}
+
+.lern-karte button {
+  background-color: #00d4ff;
+  color: #1a1a2e;
+}
+
+.pruef-karte button {
+  background-color: #0f3460;
+  color: #e0e0e0;
+  border: 1px solid #00d4ff !important;
+}
+
+.alle-fragen button {
+  background-color: transparent;
+  color: #888;
+  border: 1px solid #444;
+  padding: 10px 20px;
+}
+
+.alle-fragen button:hover {
+  color: #00d4ff;
+  border-color: #00d4ff;
+}

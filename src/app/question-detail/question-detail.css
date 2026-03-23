@@ -1,0 +1,101 @@
+.frage-detail {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.modus-leiste {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.modus-leiste button {
+  padding: 10px 20px;
+  background-color: #16213e;
+  color: #e0e0e0;
+  border: 1px solid #444;
+  border-radius: 8px;
+  font-size: 0.95em;
+}
+
+.modus-leiste button.aktiv {
+  background-color: #00d4ff;
+  color: #1a1a2e;
+  font-weight: bold;
+  border-color: #00d4ff;
+}
+
+.frage-nummer-info {
+  color: #888;
+  margin-bottom: 10px;
+  font-size: 0.9em;
+}
+
+h3 {
+  color: #ffffff;
+  font-size: 1.2em;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.antworten {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.antworten button {
+  background-color: #0f3460;
+  color: #e0e0e0;
+  border: 1px solid #1a5276;
+  border-radius: 8px;
+  padding: 12px 18px;
+  text-align: left;
+  font-size: 0.95em;
+  transition: all 0.2s;
+}
+
+.antworten button:hover {
+  border-color: #00d4ff;
+  transform: none;
+}
+
+.navigation {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.navigation button {
+  background-color: #16213e;
+  color: #00d4ff;
+  border: 1px solid #00d4ff;
+  border-radius: 6px;
+  padding: 8px 16px;
+}
+
+.navigation button:hover {
+  background-color: #00d4ff;
+  color: #1a1a2e;
+}
+
+.auswertung {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.auswertung h2 {
+  color: #00d4ff;
+  margin-bottom: 20px;
+}
+.nummern-leiste button:hover {
+  background-color: #00d4ff !important;
+  color: #1a1a2e !important;
+  transform: scale(1.15);
+  transition: all 0.2s ease;
+}
