@@ -29,24 +29,30 @@
 } @else if (frage) {
 
   <div class="frage-detail">
-
-    <!-- Modus Umschalter -->
-    <div class="modus-leiste">
-      <button
-        (click)="modusWechseln('lern')"
-        [style.background-color]="modus === 'lern' ? '#00d4ff' : '#0f3460'"
-        [style.color]="modus === 'lern' ? '#1a1a2e' : '#e0e0e0'"
-        [style.font-weight]="modus === 'lern' ? 'bold' : 'normal'">
-        📖 Lernmodus
-      </button>
-      <button
-        (click)="modusWechseln('pruef')"
-        [style.background-color]="modus === 'pruef' ? '#00d4ff' : '#0f3460'"
-        [style.color]="modus === 'pruef' ? '#1a1a2e' : '#e0e0e0'"
-        [style.font-weight]="modus === 'pruef' ? 'bold' : 'normal'">
-        📝 Prüfmodus
-      </button>
-    </div>
+<!-- Modus Umschalter -->
+<div class="modus-leiste">
+  <button
+    (click)="modusWechseln('lern')"
+    [style.background-color]="modus === 'lern' ? '#00d4ff' : '#0f3460'"
+    [style.color]="modus === 'lern' ? '#1a1a2e' : '#e0e0e0'"
+    [style.font-weight]="modus === 'lern' ? 'bold' : 'normal'">
+    📖 Lernmodus
+  </button>
+  <button
+    (click)="modusWechseln('teil')"
+    [style.background-color]="modus === 'teil' ? '#00d4ff' : '#0f3460'"
+    [style.color]="modus === 'teil' ? '#1a1a2e' : '#e0e0e0'"
+    [style.font-weight]="modus === 'teil' ? 'bold' : 'normal'">
+    ⚡ Teil-Prüfmodus
+  </button>
+  <button
+    (click)="modusWechseln('pruef')"
+    [style.background-color]="modus === 'pruef' ? '#00d4ff' : '#0f3460'"
+    [style.color]="modus === 'pruef' ? '#1a1a2e' : '#e0e0e0'"
+    [style.font-weight]="modus === 'pruef' ? 'bold' : 'normal'">
+    📝 Voll-Prüfmodus
+  </button>
+</div>
 
     <p>Frage {{ aktuellerIndex + 1 }} von {{ alleFragen.length }}</p>
     <h3>{{ frage.fragestellung }}</h3>
@@ -54,14 +60,16 @@
     <!-- Single oder Multi Choice -->
     @if (frage.typ === 'single' || frage.typ === 'multi') {
       <div class="antworten">
-        @for (antwort of frage.optionen; track antwort) {
-          <button
-            (click)="waehleAntwort(antwort)"
-            [style.background-color]="
-              modus === 'lern' && istRichtig(antwort) ? '#1a7a4a' :
-              aktuelleAntworten().includes(antwort) ? '#1a3a6a' : '#0f3460'">
-            {{ antwort }}
-          </button>
+       @for (antwort of frage.optionen; track antwort) {
+      <button
+        (click)="waehleAntwort(antwort)"
+        [style.background-color]="
+          modus === 'lern' && istRichtig(antwort) ? '#1a7a4a' :
+          aktuelleAntworten().includes(antwort) ? '#1a7a4a' : '#0f3460'"
+        [style.border]="aktuelleAntworten().includes(antwort) ? '2px solid #00d4ff' : '1px solid #2a2a4a'"
+        [style.color]="aktuelleAntworten().includes(antwort) ? '#ffffff' : '#e0e0e0'">
+        {{ antwort }}
+      </button>
         }
       </div>
     }
@@ -82,13 +90,42 @@
       </div>
     }
 
-    <!-- Quiz beenden (nur im Prüfmodus) -->
-    @if (modus === 'pruef') {
-      <button (click)="quizAuswerten()"
-        style="margin-top: 15px; padding: 8px 16px; background-color: lightgreen; font-weight: bold; color: #1a1a2e;">
-        📊 Quiz beenden & auswerten
+  <!-- Teil-Prüfmodus Bestätigen -->
+@if (modus === 'teil') {
+  @if (!teilGeprueft) {
+    <button (click)="teilAntwortPruefen()"
+      style="margin-top: 15px; padding: 8px 16px; background-color: #00d4ff; font-weight: bold; color: #1a1a2e;">
+      ✔ Antwort bestätigen
+    </button>
+  }
+  @if (teilFeedback) {
+    <p [style.color]="teilRichtig ? '#1a7a4a' : '#ff4444'"
+       style="margin-top: 15px; font-size: 1.1em; font-weight: bold; padding: 10px; border-radius: 8px;"
+       [style.background-color]="teilRichtig ? '#0d3320' : '#3a0d0d'">
+      {{ teilFeedback }}
+    </p>
+    @if (!teilRichtig) {
+      <button (click)="teilFehlerBestaetigen()"
+        style="margin-top: 10px; padding: 8px 16px; background-color: #ff4444; color: white; font-weight: bold;">
+        😔 Ich habe es verstanden – weiter
       </button>
     }
+    @if (teilRichtig) {
+      <button (click)="naechsteFrage()"
+        style="margin-top: 10px; padding: 8px 16px; background-color: #1a7a4a; color: white; font-weight: bold;">
+        👍 Weiter zur nächsten Frage
+      </button>
+    }
+  }
+}
+
+<!-- Voll-Prüfmodus beenden -->
+@if (modus === 'pruef') {
+  <button (click)="quizAuswerten()"
+    style="margin-top: 15px; padding: 8px 16px; background-color: lightgreen; font-weight: bold; color: #1a1a2e;">
+    📊 Quiz beenden & auswerten
+  </button>
+}
 
     <!-- Navigation -->
     <div class="navigation" style="margin-top: 20px;">
